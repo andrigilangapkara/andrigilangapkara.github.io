@@ -1553,42 +1553,80 @@
     }
 
 
-    /* Embedded 9:16 IoT CT-Scan project within the Quantum internship case study */
-    .modal-box.quantum-mode .quantum-iot-event {
-      background:linear-gradient(135deg,#edf5ff 0%,#fff 73%);
-      border-color:#cbdff3;
+    /* CT-Scan project documentation and internship completion letter */
+    .quantum-gallery .quantum-document-grid[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
     }
-    .quantum-iot-carousel {
-      display:grid;grid-template-columns:minmax(190px,300px) minmax(0,1fr);
-      gap:30px;align-items:center;max-width:800px;margin:20px auto 2px;
+    .quantum-document-grid .quantum-photo:not(.is-missing) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
     }
-    .quantum-iot-image {
-      width:100%;aspect-ratio:9 / 16;border:1px solid #c9d9e9;
-      border-radius:20px;background:#dcebf8;overflow:hidden;
-      padding:0;cursor:zoom-in;box-shadow:0 18px 38px rgba(19,45,78,.11);
+    .quantum-document-grid .quantum-photo figure {
+      display: grid;
+      grid-template-columns: clamp(108px, 38%, 170px) minmax(0, 1fr);
+      grid-template-rows: 1fr;
+      height: 100%;
     }
-    .quantum-iot-image img {width:100%;height:100%;object-fit:contain;display:block;}
-    .quantum-iot-side {display:grid;justify-items:start;gap:11px;}
-    .quantum-iot-side strong{color:#143d6b;font-weight:900;font-size:1.15rem;letter-spacing:-.035em;}
-    .quantum-iot-side p {margin:0 0 4px!important;color:#526d88!important;line-height:1.6;}
-    .quantum-iot-controls {display:flex;align-items:center;gap:15px;padding:8px;
-      background:#fff;border:1px solid #dbe6f2;border-radius:999px;
-      box-shadow:0 9px 25px rgba(18,57,98,.07);}
-    .quantum-iot-controls button {
-      width:43px;height:43px;border:0;border-radius:50%;
-      background:#173d6b;color:white;font-size:1.6rem;cursor:pointer;
-      display:grid;place-items:center;line-height:1;
+    .quantum-document-grid .quantum-photo-visual {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 184px;
+      background: radial-gradient(ellipse at center, #fff 0%, #eef4fa 72%);
+      border-right: 1px solid #e2eaf3;
     }
-    .quantum-iot-controls button:hover,.quantum-iot-controls button:focus-visible{background:#2865a1;}
-    .quantum-iot-controls span{font-size:.79rem;min-width:42px;text-align:center;
-      font-weight:850;color:#254f7c;font-variant-numeric:tabular-nums;}
-    .quantum-iot-caption {font-size:.83rem!important;font-weight:700;color:#54708b!important;}
-    @media(max-width:760px) {
-      .quantum-iot-carousel{grid-template-columns:1fr;justify-items:center;gap:20px;}
-      .quantum-iot-image{max-width:270px;}
-      .quantum-iot-side{justify-items:center;text-align:center;gap:9px;}
+    .quantum-document-grid .quantum-photo-visual::before,
+    .quantum-document-grid .quantum-photo-visual::after { content: none; }
+    .quantum-document-grid .quantum-photo-visual img {
+      inset: 50% auto auto 50%;
+      width: auto;
+      height: calc(100% - 24px);
+      max-width: none;
+      transform: translate(-50%, -50%);
+      border-radius: 5px;
     }
-
+    /* The letter occupies the centered 984 of the source SVG's 1440 units. */
+    .quantum-document-grid .quantum-document-letter img {
+      height: calc((100% - 24px) * 1.4634);
+      clip-path: inset(15.85% 0 round 4px);
+    }
+    .quantum-gallery .quantum-document-grid figcaption {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 16px;
+      min-height: 0;
+    }
+    .quantum-document-title { color: var(--ink); font-size: .94rem; font-weight: 800; }
+    .quantum-document-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 4px;
+      color: #174e86;
+      font-weight: 800;
+    }
+    @media (max-width: 720px) {
+      .quantum-gallery .quantum-document-grid[data-count="2"] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+      .quantum-document-grid .quantum-photo figure {
+        grid-template-columns: 96px minmax(0, 1fr);
+      }
+      .quantum-document-grid .quantum-photo-visual {
+        min-height: 108px;
+      }
+      .quantum-gallery .quantum-document-grid figcaption {
+        padding: 10px 11px;
+      }
+      .quantum-document-title { font-size: .85rem; }
+      .quantum-document-action { margin-top: 0; }
+    }
 
     /* 2026-11 Quantum featured card polish: balanced height and clear call-to-action */
     .project-card.quantum-featured {
@@ -2259,16 +2297,20 @@
                       {
                               "title": "IoT Smart Monitoring System for CT-Scan Rooms",
                               "site": "Internship Project • IoT",
-                              "kind": "carousel",
+                              "kind": "documents",
                               "summary": "A dedicated internship project exploring real-time CT-Scan room temperature monitoring to support environmental awareness around sensitive medical equipment. The work connected sensor and IoT monitoring concepts with practical instrumentation needs.",
                               "photos": [
                                       {
                                               "src": "assets/projects/ct-scan-iot.svg",
-                                              "caption": "CT-Scan room smart monitoring system"
+                                              "caption": "CT-Scan room smart monitoring system",
+                                              "action": "View project image"
                                       },
                                       {
                                               "src": "assets/projects/ct-scan-iot2.svg",
-                                              "caption": "Internship Completion Letter — PT Quantum Inti Akurasi"
+                                              "caption": "Internship Completion Letter — PT Quantum Inti Akurasi",
+                                              "title": "Internship Completion Letter",
+                                              "issuer": "PT Quantum Inti Akurasi",
+                                              "action": "View letter"
                                       }
                               ]
                       },
@@ -2682,69 +2724,10 @@
         const summary=document.createElement("p");summary.textContent=group.summary;
         section.append(header,summary);
 
-
-        if (group.kind === "carousel") {
-          section.classList.add("quantum-iot-event");
-          const baseIndex = quantumPhotoItems.length;
-          group.photos.forEach(photo => quantumPhotoItems.push(photo));
-          const stage = document.createElement("div");
-          stage.className = "quantum-iot-carousel";
-          const imageHolder = document.createElement("button");
-          imageHolder.type = "button";
-          imageHolder.className = "quantum-iot-image";
-          const image = document.createElement("img");
-          const nav = document.createElement("div");
-          nav.className = "quantum-iot-controls";
-          const previous = document.createElement("button");
-          previous.type = "button";
-          previous.textContent = "‹";
-          previous.setAttribute("aria-label", "Previous image");
-          const progress = document.createElement("span");
-          progress.setAttribute("aria-live", "polite");
-          const next = document.createElement("button");
-          next.type = "button";
-          next.textContent = "›";
-          next.setAttribute("aria-label", "Next image");
-          const caption = document.createElement("p");
-          caption.className = "quantum-iot-caption";
-          let position = 0;
-          function updateIoTImage() {
-            const photo = group.photos[position];
-            image.src = photo.src;
-            image.alt = photo.caption;
-            imageHolder.setAttribute("aria-label", `Enlarge: ${photo.caption}`);
-            caption.textContent = photo.caption;
-            progress.textContent = (position + 1) + " / " + group.photos.length;
-          }
-          previous.addEventListener("click", () => {
-            position = (position - 1 + group.photos.length) % group.photos.length;
-            updateIoTImage();
-          });
-          next.addEventListener("click", () => {
-            position = (position + 1) % group.photos.length;
-            updateIoTImage();
-          });
-          imageHolder.addEventListener("click", () => openQuantumLightbox(baseIndex + position));
-          imageHolder.append(image);
-          nav.append(previous,progress,next);
-          const side = document.createElement("div");
-          side.className = "quantum-iot-side";
-          const subhead = document.createElement("strong");
-          subhead.textContent = "Project documentation and internship letter";
-          const prompt = document.createElement("p");
-          prompt.textContent = "Select an image to enlarge it.";
-          side.append(subhead,prompt,nav,caption);
-          stage.append(imageHolder,side);
-          updateIoTImage();
-          section.append(stage);
-          events.append(section);
-          entries.push(section);
-          return;
-        }
-
         const grid=document.createElement("div");
         grid.className="quantum-photos";
         grid.dataset.count=String(group.photos.length);
+        if (group.kind === "documents") grid.classList.add("quantum-document-grid");
         if (group.photos.length === 1) {
           section.classList.add("quantum-event-single");
           const details = document.createElement("div");
@@ -2767,7 +2750,8 @@
           quantumPhotoItems.push(photo);
           const button=document.createElement("button");
           button.type="button";button.className="quantum-photo";
-          button.setAttribute("aria-label","Enlarge: "+photo.caption);
+          button.setAttribute("aria-label", photo.action ? `${photo.action}: ${photo.caption}` : `Enlarge: ${photo.caption}`);
+          if (photo.issuer) button.classList.add("quantum-document-letter");
           const figure=document.createElement("figure");figure.style.margin="0";
           const wrap=document.createElement("div");wrap.className="quantum-photo-visual";
           const image=document.createElement("img");image.src=quantumPhotoURL(photo.src);image.alt=photo.caption;image.loading="eager";
@@ -2782,7 +2766,27 @@
             button.classList.add("is-missing");button.disabled=true;
             if(outstanding<=0 && loadedCount===0) empty.classList.add("is-visible");
           });
-          const caption=document.createElement("figcaption");caption.textContent=photo.caption;
+          const caption = document.createElement("figcaption");
+          if (photo.action) {
+            const title = document.createElement("strong");
+            title.className = "quantum-document-title";
+            title.textContent = photo.title || photo.caption;
+            caption.append(title);
+            if (photo.issuer) {
+              const issuer = document.createElement("span");
+              issuer.textContent = photo.issuer;
+              caption.append(issuer);
+            }
+            const action = document.createElement("span");
+            action.className = "quantum-document-action";
+            const icon = document.createElement("span");
+            icon.textContent = "↗";
+            icon.setAttribute("aria-hidden", "true");
+            action.append(photo.action, icon);
+            caption.append(action);
+          } else {
+            caption.textContent = photo.caption;
+          }
           wrap.append(image);figure.append(wrap,caption);button.append(figure);
           button.addEventListener("click",()=>openQuantumLightbox(imgIndex));
           grid.append(button);
