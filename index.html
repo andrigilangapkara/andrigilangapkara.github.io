@@ -2260,15 +2260,15 @@
                               "title": "IoT Smart Monitoring System for CT-Scan Rooms",
                               "site": "Internship Project • IoT",
                               "kind": "carousel",
-                              "summary": "A dedicated internship project exploring real-time CT-Scan room temperature monitoring to support environmental awareness around sensitive medical equipment. The work connected sensor and IoT monitoring concepts with practical instrumentation needs; the two project visuals can be viewed using the left and right controls.",
+                              "summary": "A dedicated internship project exploring real-time CT-Scan room temperature monitoring to support environmental awareness around sensitive medical equipment. The work connected sensor and IoT monitoring concepts with practical instrumentation needs.",
                               "photos": [
                                       {
                                               "src": "assets/projects/ct-scan-iot.svg",
-                                              "caption": "CT-Scan room smart monitoring — project visual 1"
+                                              "caption": "CT-Scan room smart monitoring system"
                                       },
                                       {
                                               "src": "assets/projects/ct-scan-iot2.svg",
-                                              "caption": "CT-Scan room smart monitoring — project visual 2"
+                                              "caption": "Internship Completion Letter — PT Quantum Inti Akurasi"
                                       }
                               ]
                       },
@@ -2692,21 +2692,19 @@
           const imageHolder = document.createElement("button");
           imageHolder.type = "button";
           imageHolder.className = "quantum-iot-image";
-          imageHolder.setAttribute("aria-label", "Enlarge CT-Scan IoT project image");
           const image = document.createElement("img");
-          image.alt = group.photos[0].caption;
           const nav = document.createElement("div");
           nav.className = "quantum-iot-controls";
           const previous = document.createElement("button");
           previous.type = "button";
           previous.textContent = "‹";
-          previous.setAttribute("aria-label", "Previous CT-Scan IoT image");
+          previous.setAttribute("aria-label", "Previous image");
           const progress = document.createElement("span");
           progress.setAttribute("aria-live", "polite");
           const next = document.createElement("button");
           next.type = "button";
           next.textContent = "›";
-          next.setAttribute("aria-label", "Next CT-Scan IoT image");
+          next.setAttribute("aria-label", "Next image");
           const caption = document.createElement("p");
           caption.className = "quantum-iot-caption";
           let position = 0;
@@ -2714,6 +2712,7 @@
             const photo = group.photos[position];
             image.src = photo.src;
             image.alt = photo.caption;
+            imageHolder.setAttribute("aria-label", `Enlarge: ${photo.caption}`);
             caption.textContent = photo.caption;
             progress.textContent = (position + 1) + " / " + group.photos.length;
           }
@@ -2731,9 +2730,9 @@
           const side = document.createElement("div");
           side.className = "quantum-iot-side";
           const subhead = document.createElement("strong");
-          subhead.textContent = "Two project visuals";
+          subhead.textContent = "Project documentation and internship letter";
           const prompt = document.createElement("p");
-          prompt.textContent = "Navigate through both 9:16 images. Click the image to enlarge it.";
+          prompt.textContent = "Select an image to enlarge it.";
           side.append(subhead,prompt,nav,caption);
           stage.append(imageHolder,side);
           updateIoTImage();
