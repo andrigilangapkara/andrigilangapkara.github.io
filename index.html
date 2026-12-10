@@ -1333,22 +1333,6 @@
     .modal-box.quantum-mode .modal-info > p{max-width:860px;line-height:1.7;color:#697588}
     .modal-box.quantum-mode .modal-close{top:13px;right:13px;background:#fff;box-shadow:0 5px 18px rgba(20,50,80,.10)}
     .modal-box.quantum-mode .quantum-gallery{display:block}
-    .quantum-intro-panel{
-      background:linear-gradient(130deg,#112e53,#1d507d);
-      color:#fff; padding:25px 28px; border-radius:24px;margin:20px 0 26px;
-      position:relative;overflow:hidden;
-    }
-    .quantum-intro-panel::after{content:"";position:absolute;right:-40px;top:-60px;width:260px;height:260px;
-      border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.028)}
-    .quantum-intro-kicker{font-size:.69rem;font-weight:900;letter-spacing:.17em;color:#b8dafc;text-transform:uppercase}
-    .quantum-intro-row{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap;align-items:end;position:relative;z-index:1}
-    .quantum-intro-panel h4{margin:8px 0 0;font-size:clamp(1.2rem,2.6vw,1.85rem);line-height:1.15;letter-spacing:-.04em;font-weight:800;max-width:570px;color:white}
-    .quantum-intro-stats{display:flex;gap:24px}
-    .quantum-intro-stats span{display:grid;gap:0}
-    .quantum-intro-stats strong{font-size:1.8rem;font-weight:850;letter-spacing:-.06em;color:white}
-    .quantum-intro-stats small{font-size:.72rem;font-weight:600;color:#d0e1f6}
-    .quantum-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-    .quantum-filter-label{font-size:.72rem;color:#4f6886;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
     .quantum-filter{border:1px solid #dce7f4;background:#fff;color:#43617f;white-space:nowrap;
       padding:9px 14px;border-radius:99px;font-size:.78rem;font-weight:800;cursor:pointer;transition:background .2s,color .2s}
     .quantum-filter:hover,.quantum-filter:focus-visible{border-color:#2d6da2;color:#164b7b}
@@ -1359,9 +1343,6 @@
       box-shadow:0 11px 28px rgba(20,40,70,.045);
     }
     .quantum-event[hidden]{display:none!important}
-    .quantum-event-heading{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-    .quantum-event-index{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:13px;
-      background:#eaf3ff;color:#184878;font-weight:900;font-size:.85rem}
     .quantum-gallery .quantum-event h4{margin:0;font-size:clamp(1rem,2vw,1.35rem);letter-spacing:-.035em;line-height:1.3}
     .quantum-gallery .quantum-event-badge{background:#f1f5fa;font-size:.68rem;color:#3f6d98;border:1px solid #e0ebf5}
     .quantum-gallery .quantum-event p{max-width:960px;margin:10px 0 18px;color:#67768a;font-size:.89rem;line-height:1.68}
@@ -1433,11 +1414,6 @@
       .modal-box.quantum-mode{border-radius:18px}
       .modal-box.quantum-mode .modal-content{padding:0 17px 24px}
       .modal-box.quantum-mode .modal-info h3{font-size:clamp(1.9rem,7vw,2.5rem)}
-      .quantum-intro-panel{padding:20px;border-radius:17px}
-      .quantum-intro-stats{gap:20px}
-      .quantum-intro-stats strong{font-size:1.4rem}
-      .quantum-toolbar{gap:7px}
-      .quantum-filter{padding:8px 11px;font-size:.72rem}
       .quantum-gallery .quantum-event{padding:17px;border-radius:17px}
       .quantum-gallery .quantum-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
       .quantum-gallery .quantum-photo figcaption{font-size:.71rem;min-height:72px;padding:10px}
@@ -1446,33 +1422,130 @@
       .quantum-lightbox{padding:12px}
       .quantum-lightbox-footer{padding-bottom:65px}
     }
-    .quantum-gallery .quantum-event-single {
+    .modal-box.quantum-mode {
+      width: min(1120px, 100%);
+      max-height: min(92dvh, 960px);
+      overscroll-behavior: contain;
+      scroll-padding-top: 108px;
+    }
+    .modal-box.quantum-mode .modal-content { margin-top: -42px; }
+    .modal-box.quantum-mode .modal-info > .project-kicker,
+    .modal-box.quantum-mode .modal-info > h3 { padding-right: 58px; }
+    .modal-box.quantum-mode .modal-info > h3 {
+      font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .modal-box.quantum-mode .modal-close:focus-visible,
+    .quantum-filter:focus-visible,
+    .quantum-filter-select:focus-visible {
+      outline: 2px solid #2868a7;
+      outline-offset: 3px;
+    }
+    .modal-box.quantum-mode .quantum-gallery { margin-top: 24px; }
+    .quantum-gallery-heading {
+      color: var(--ink);
+      font-size: 1.2rem;
+      letter-spacing: -.025em;
+      margin: 0;
+    }
+    .quantum-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
       display: grid;
-      grid-template-columns: clamp(190px, 29%, 250px) minmax(0, 1fr);
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 12px 56px 12px 0;
+      background: #fbfdff;
+      border-bottom: 1px solid #dce7f4;
+    }
+    .quantum-toolbar-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+    }
+    .quantum-filter-status { color: #546579; font-size: .76rem; font-weight: 700; }
+    .quantum-filter-options { display: flex; flex-wrap: wrap; gap: 6px; }
+    .quantum-filter { padding: 7px 11px; min-height: 36px; }
+    .quantum-filter-select {
+      display: none;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid #cddceb;
+      border-radius: 10px;
+      background: #fff;
+      color: #173d66;
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    .quantum-events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .quantum-gallery .quantum-event {
+      grid-column: 1 / -1;
+      min-width: 0;
+      margin: 0;
+      padding: clamp(14px, 2vw, 22px);
+      border-radius: 16px;
+    }
+    .quantum-gallery .quantum-event-single {
+      grid-column: auto;
+      display: grid;
+      grid-template-columns: minmax(100px, 34%) minmax(0, 1fr);
       grid-template-areas: "photo details";
-      gap: clamp(16px, 3vw, 36px);
+      gap: 16px;
+      align-items: start;
+    }
+    .quantum-events.is-filtered .quantum-event-single,
+    .quantum-events .quantum-event-single:last-child:nth-child(odd of .quantum-event-single) {
+      grid-column: 1 / -1;
+      width: min(100%, 680px);
+      justify-self: center;
+      grid-template-columns: minmax(100px, 31%) minmax(0, 1fr);
       align-items: center;
     }
-    .quantum-event-single .quantum-event-details { grid-area: details; }
-    .quantum-event-single .quantum-event-header { justify-content: flex-start; gap: 8px 14px; }
-    .quantum-event-single .quantum-event-heading { margin-bottom: 0; }
-    .quantum-gallery .quantum-event-single p { margin: 12px 0 0; max-width: 65ch; }
+    .quantum-event-single .quantum-event-details { grid-area: details; min-width: 0; }
+    .quantum-event-single .quantum-event-header { display: grid; gap: 7px; justify-items: start; }
+    .quantum-gallery .quantum-event-single h4 {
+      font-size: clamp(.98rem, 1.35vw, 1.18rem);
+      overflow-wrap: anywhere;
+    }
+    .quantum-gallery .quantum-event-single p { margin: 9px 0 0; max-width: 60ch; line-height: 1.55; }
     .quantum-gallery .quantum-event-single .quantum-photos {
       grid-area: photo;
       grid-template-columns: minmax(0, 1fr);
     }
-    .quantum-event-single .quantum-photo-visual { aspect-ratio: 1; }
-    .quantum-gallery .quantum-event-single figcaption { min-height: 0; }
+    .quantum-event-single .quantum-photo-visual { aspect-ratio: 4 / 5; }
+    .quantum-gallery .quantum-event-single figcaption {
+      min-height: 0;
+      padding: 8px;
+      font-size: .71rem;
+      overflow-wrap: anywhere;
+    }
+    .quantum-gallery .quantum-photo-visual::after { opacity: 1; }
 
-    @media (max-width: 620px) {
-      .quantum-gallery .quantum-event-single {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "details" "photo";
+    @media (max-width: 880px) {
+      .quantum-events { grid-template-columns: minmax(0, 1fr); }
+      .quantum-gallery .quantum-event-single { grid-template-columns: minmax(100px, 31%) minmax(0, 1fr); }
+      .quantum-events .quantum-event-single:last-child:nth-child(odd of .quantum-event-single) {
+        width: 100%;
       }
-      .quantum-gallery .quantum-event-single .quantum-photos {
-        width: min(100%, 250px);
-        justify-self: center;
-      }
+      .quantum-event-single .quantum-photos { width: min(100%, 190px); }
+      .quantum-filter-options { display: none; }
+      .quantum-filter-select { display: block; }
+    }
+    @media (max-width: 480px) {
+      #projectModal:has(.quantum-mode) { padding: 8px; }
+      .modal-box.quantum-mode .modal-content { padding-inline: 14px; }
+      .modal-box.quantum-mode .modal-close { margin-right: 10px; }
+      .quantum-toolbar { padding-right: 48px; }
+      .quantum-gallery .quantum-event-single { gap: 12px; }
+      .quantum-gallery .quantum-event-badge { max-width: 100%; }
+      .quantum-gallery .quantum-event-single p { font-size: .8rem; }
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -2510,6 +2583,7 @@
     let quantumPhotoItems = [];
     let quantumLightboxIndex = 0;
     let quantumPreviousFocus = null;
+    let quantumProjectTrigger = null;
 
     function showQuantumPhoto(index) {
       if (!quantumPhotoItems.length) return;
@@ -2527,12 +2601,14 @@
       quantumLightbox.classList.add("is-open");
       quantumLightbox.setAttribute("aria-hidden", "false");
       quantumLightboxClose.focus();
+      modalBox.inert = true;
     }
 
     function closeQuantumLightbox() {
       quantumLightbox.classList.remove("is-open");
       quantumLightbox.setAttribute("aria-hidden", "true");
       quantumLightboxImage.removeAttribute("src");
+      modalBox.inert = false;
       if (quantumPreviousFocus && quantumPreviousFocus.isConnected) quantumPreviousFocus.focus();
     }
 
@@ -2541,57 +2617,68 @@
       quantumPhotoItems = [];
       if (!groups || !groups.length) return;
 
-      const intro = document.createElement("div");
-      intro.className = "quantum-intro-panel";
-      const kicker = document.createElement("div");
-      kicker.className = "quantum-intro-kicker";
-      kicker.textContent = "INTERNSHIP FIELD NOTES  /  PT QUANTUM INTI AKURASI";
-      const row = document.createElement("div");
-      row.className = "quantum-intro-row";
-      const title = document.createElement("h4");
-      title.textContent = "From CT-Scan IoT monitoring to clinical engineering and biomedical testing.";
-      const stats = document.createElement("div");
-      stats.className = "quantum-intro-stats";
-      [{n:String(groups.length).padStart(2,"0"),label:"Work areas"},{n:String(groups.reduce((sum,g)=>sum+g.photos.length,0)).padStart(2,"0"),label:"Project visuals"}].forEach(stat=>{
-        const cell=document.createElement("span");const big=document.createElement("strong");
-        big.textContent=stat.n;const small=document.createElement("small");small.textContent=stat.label;
-        cell.append(big,small);stats.append(cell);
-      });
-      row.append(title,stats);intro.append(kicker,row);quantumGallery.append(intro);
-
       const toolbar = document.createElement("div");
       toolbar.className = "quantum-toolbar";
-      toolbar.setAttribute("role","group");
-      toolbar.setAttribute("aria-label","Filter internship activities");
-      const label=document.createElement("span");label.className="quantum-filter-label";label.textContent="Explore";
-      toolbar.append(label);
-      const entries=[];
-      const buttonRefs=[];
-      const filterNames = ["All","IoT CT-Scan","MRCCC","CT Scan QA","Electrical Safety","Troubleshooting","ProSim 8","Ventilator","Laboratory"];
-      filterNames.forEach((name,filterIndex)=>{
-        if(filterIndex>groups.length) return;
-        const button=document.createElement("button");button.type="button";button.className="quantum-filter";
-        button.textContent=name;button.setAttribute("aria-pressed", filterIndex===0?"true":"false");
-        button.addEventListener("click",()=>{
-          entries.forEach((entry,index)=>{ entry.hidden=filterIndex!==0&&index!==filterIndex-1; });
-          buttonRefs.forEach((btn)=>btn.setAttribute("aria-pressed",btn===button?"true":"false"));
-        });
-        buttonRefs.push(button);toolbar.append(button);
-      });
-      quantumGallery.append(toolbar);
+      const header = document.createElement("div");
+      header.className = "quantum-toolbar-heading";
+      const galleryTitle = document.createElement("h4");
+      galleryTitle.className = "quantum-gallery-heading";
+      galleryTitle.textContent = "Internship activities";
+      const status = document.createElement("span");
+      status.className = "quantum-filter-status";
+      status.setAttribute("role", "status");
+      header.append(galleryTitle, status);
 
-      groups.forEach((group,groupIndex)=>{
+      const options = document.createElement("div");
+      options.className = "quantum-filter-options";
+      options.setAttribute("role", "group");
+      options.setAttribute("aria-label", "Filter internship activities");
+      const select = document.createElement("select");
+      select.className = "quantum-filter-select";
+      select.setAttribute("aria-label", "Filter internship activities");
+      const events = document.createElement("div");
+      events.className = "quantum-events";
+      const entries = [];
+      const buttons = [];
+      const filterNames = ["IoT CT-Scan", "MRCCC", "CT Scan QA", "Electrical Safety", "Troubleshooting", "ProSim 8", "Ventilator", "Laboratory"];
+
+      function filterActivities(selectedIndex) {
+        entries.forEach((entry, index) => {
+          entry.hidden = selectedIndex !== 0 && index !== selectedIndex - 1;
+        });
+        buttons.forEach((button, index) => {
+          button.setAttribute("aria-pressed", String(index === selectedIndex));
+        });
+        events.classList.toggle("is-filtered", selectedIndex !== 0);
+        select.value = String(selectedIndex);
+        status.textContent = selectedIndex === 0 ? `${groups.length} activities` : `1 of ${groups.length} activities`;
+      }
+
+      ["All activities", ...groups.map((group, index) => filterNames[index] || group.title)].forEach((name, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quantum-filter";
+        button.textContent = name;
+        button.addEventListener("click", () => filterActivities(index));
+        options.append(button);
+        buttons.push(button);
+        select.add(new Option(name, String(index)));
+      });
+      select.addEventListener("change", () => filterActivities(Number(select.value)));
+      toolbar.append(header, options, select);
+      quantumGallery.append(toolbar, events);
+
+      groups.forEach((group) => {
         const section=document.createElement("section");
         section.className="quantum-event";
         section.setAttribute("aria-label",group.title);
         const header=document.createElement("div");header.className="quantum-event-header";
-        const heading=document.createElement("div");heading.className="quantum-event-heading";
-        const count=document.createElement("span");count.className="quantum-event-index";
-        count.textContent=String(groupIndex+1).padStart(2,"0");
-        const h4=document.createElement("h4");h4.textContent=group.title;
-        heading.append(count,h4);
-        const site=document.createElement("span");site.className="quantum-event-badge";site.textContent=group.site;
-        header.append(heading,site);
+        const h4 = document.createElement("h4");
+        h4.textContent = group.title;
+        const site = document.createElement("span");
+        site.className = "quantum-event-badge";
+        site.textContent = group.site;
+        header.append(h4, site);
         const summary=document.createElement("p");summary.textContent=group.summary;
         section.append(header,summary);
 
@@ -2651,7 +2738,7 @@
           stage.append(imageHolder,side);
           updateIoTImage();
           section.append(stage);
-          quantumGallery.append(section);
+          events.append(section);
           entries.push(section);
           return;
         }
@@ -2701,8 +2788,12 @@
           button.addEventListener("click",()=>openQuantumLightbox(imgIndex));
           grid.append(button);
         });
-        grid.append(empty);section.append(grid);quantumGallery.append(section);entries.push(section);
+        grid.append(empty);
+        section.append(grid);
+        events.append(section);
+        entries.push(section);
       });
+      filterActivities(0);
     }
 
     quantumLightboxClose.addEventListener("click",closeQuantumLightbox);
@@ -2725,9 +2816,10 @@
       });
     }
 
-    function openProject(key) {
+    function openProject(key, trigger) {
       const p = projects[key];
       if (!p) return;
+      quantumProjectTrigger = p.quantumMode ? trigger : null;
 
       modalBox.classList.remove("vertical-mode", "coming-soon-mode", "slider-mode", "achievements-mode", "microgrid-mode", "quantum-mode");
       thumbGrid.style.display = "grid";
@@ -2812,6 +2904,10 @@
       modal.classList.add("show");
       modal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      if (p.quantumMode) {
+        modalBox.scrollTop = 0;
+        closeBtn.focus({ preventScroll: true });
+      }
     }
 
     function closeProject() {
@@ -2830,6 +2926,8 @@
       currentProjectImages = [];
       currentImageIndex = 0;
       achievementGallery.innerHTML = "";
+      quantumProjectTrigger?.focus({ preventScroll: true });
+      quantumProjectTrigger = null;
     }
 
     function openCvModal() {
@@ -2845,11 +2943,11 @@
     }
 
     document.querySelectorAll(".project-card").forEach(card => {
-      card.addEventListener("click", () => openProject(card.dataset.project));
+      card.addEventListener("click", () => openProject(card.dataset.project, card));
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          openProject(card.dataset.project);
+          openProject(card.dataset.project, card);
         }
       });
     });
@@ -2887,6 +2985,20 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && modal.classList.contains("show") && modalBox.classList.contains("quantum-mode")) {
+        const dialog = quantumLightbox.classList.contains("is-open") ? quantumLightbox : modalBox;
+        const focusable = [...dialog.querySelectorAll("button:not(:disabled), select, a[href]")]
+          .filter((element) => element.getClientRects().length);
+        const first = focusable[0];
+        const last = focusable.at(-1);
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
       if (quantumLightbox.classList.contains("is-open")) {
         if (e.key === "Escape") { e.preventDefault(); closeQuantumLightbox(); return; }
         if (e.key === "ArrowLeft") { e.preventDefault(); showQuantumPhoto(quantumLightboxIndex-1); return; }
