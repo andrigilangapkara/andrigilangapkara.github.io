@@ -1367,7 +1367,6 @@
     .quantum-gallery .quantum-event p{max-width:960px;margin:10px 0 18px;color:#67768a;font-size:.89rem;line-height:1.68}
     .quantum-gallery .quantum-photos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
       grid-auto-flow:row;gap:13px;overflow:visible;padding:0;scroll-snap-type:none}
-    .quantum-gallery .quantum-photos[data-count="1"]{grid-template-columns:minmax(0,370px)}
     .quantum-gallery .quantum-photos[data-count="2"]{grid-template-columns:repeat(2,minmax(0,370px))}
     .quantum-gallery .quantum-photo{
       display:flex;flex-direction:column;text-align:left;padding:0;min-width:0;cursor:zoom-in;
@@ -1442,12 +1441,40 @@
       .quantum-gallery .quantum-event{padding:17px;border-radius:17px}
       .quantum-gallery .quantum-photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
       .quantum-gallery .quantum-photo figcaption{font-size:.71rem;min-height:72px;padding:10px}
-      .quantum-gallery .quantum-photos[data-count="1"]{grid-template-columns:minmax(0,1fr)}
       .quantum-gallery .quantum-photos[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
       .modal-box.quantum-mode .detail-block{display:block;width:100%;margin:12px 0 0}
       .quantum-lightbox{padding:12px}
       .quantum-lightbox-footer{padding-bottom:65px}
     }
+    .quantum-gallery .quantum-event-single {
+      display: grid;
+      grid-template-columns: clamp(190px, 29%, 250px) minmax(0, 1fr);
+      grid-template-areas: "photo details";
+      gap: clamp(16px, 3vw, 36px);
+      align-items: center;
+    }
+    .quantum-event-single .quantum-event-details { grid-area: details; }
+    .quantum-event-single .quantum-event-header { justify-content: flex-start; gap: 8px 14px; }
+    .quantum-event-single .quantum-event-heading { margin-bottom: 0; }
+    .quantum-gallery .quantum-event-single p { margin: 12px 0 0; max-width: 65ch; }
+    .quantum-gallery .quantum-event-single .quantum-photos {
+      grid-area: photo;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .quantum-event-single .quantum-photo-visual { aspect-ratio: 1; }
+    .quantum-gallery .quantum-event-single figcaption { min-height: 0; }
+
+    @media (max-width: 620px) {
+      .quantum-gallery .quantum-event-single {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "details" "photo";
+      }
+      .quantum-gallery .quantum-event-single .quantum-photos {
+        width: min(100%, 250px);
+        justify-self: center;
+      }
+    }
+
     @media (prefers-reduced-motion:reduce){
       .quantum-featured,.quantum-photo,.quantum-filter{transition:none!important}
     }
@@ -2632,6 +2659,13 @@
         const grid=document.createElement("div");
         grid.className="quantum-photos";
         grid.dataset.count=String(group.photos.length);
+        if (group.photos.length === 1) {
+          section.classList.add("quantum-event-single");
+          const details = document.createElement("div");
+          details.className = "quantum-event-details";
+          details.append(header, summary);
+          section.append(details);
+        }
         const empty=document.createElement("div");
         empty.className="quantum-photo-empty";
         const eIcon=document.createElement("span");eIcon.className="quantum-photo-empty-icon";
