@@ -669,10 +669,6 @@
       font-weight: 520;
     }
 
-    #robotics-tutoring { scroll-margin-top: 6rem; }
-    .tutoring-list { list-style: none; margin: 0; padding: 0; }
-    .tutoring-list .time-item { display: block; }
-
     .contact-panel {
       display: grid;
       grid-template-columns: 1fr auto;
@@ -1879,7 +1875,13 @@
       object-fit: cover;
       background: #142c46;
     }
-    .robotics-media-tile video { object-fit: contain; }
+    .robotics-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .robotics-feature-video { margin-bottom: 14px; }
+    .robotics-feature-video video {
+      aspect-ratio: 16 / 9;
+      max-height: 58dvh;
+      object-fit: contain;
+    }
     .robotics-media-tile figcaption { padding: 12px 14px; font-size: .9rem; font-weight: 700; line-height: 1.4; }
     .robotics-media-tile a { display: inline-flex; margin-top: 6px; color: var(--blue-2); text-decoration: underline; }
     .robotics-photo-trigger { display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; }
@@ -1890,6 +1892,7 @@
     @media (max-width: 700px) {
       .robotics-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .robotics-video-grid { grid-template-columns: minmax(0, 1fr); }
+      .robotics-feature-video { margin-inline: -8px; }
     }
     @media (max-width: 400px) {
       .robotics-media-tile figcaption { padding: 10px; font-size: .83rem; }
@@ -2160,28 +2163,6 @@
             </div>
           </div>
 
-          <section class="about-card" id="robotics-tutoring" aria-labelledby="robotics-tutoring-title">
-            <h3 id="robotics-tutoring-title">Robotics Tutoring &amp; Mentoring</h3>
-            <ul class="timeline tutoring-list">
-              <li class="time-item">
-                <strong>Tutor — Artificial Intelligence Center Indonesia (AiCI)</strong>
-              </li>
-              <li class="time-item">
-                <strong>Robotics Extracurricular Mentor — MAN 8 Jakarta</strong>
-                <span>Taught Arduino, sensors, electronics, and programming. Prepared students for competitions, and a team I mentored earned an award in a Tinkercad robotics competition.</span>
-              </li>
-              <li class="time-item">
-                <strong>Private Robotics Tutor</strong>
-                <span>Led hands-on robotics lessons for two students who went on to earn recognition in robotics.</span>
-              </li>
-              <li class="time-item">
-                <strong>High School Arduino Competition Mentor</strong>
-                <span>Designed an Arduino project from scratch so students could learn by building and working with the hardware. The entry placed second at Codero Competition 2026.</span>
-              </li>
-            </ul>
-            <p><a href="#robotics-case-study" class="btn btn-primary btn-small">View Robotics Case Study</a></p>
-          </section>
-
           <div class="about-card">
             <h3>Organizational Experience</h3>
             <div class="org-list">
@@ -2243,14 +2224,14 @@
       <p>Classroom practice from AiCI, competition mentoring at MAN 8 Jakarta, and Arduino and IoT prototypes.</p>
       <section aria-labelledby="roboticsVideosTitle">
         <h3 id="roboticsVideosTitle">Project &amp; Classroom Videos</h3>
+        <figure class="robotics-media-tile robotics-feature-video">
+          <video controls muted playsinline preload="none" poster="assets/projects/robotics/robot-penyiram.webp" aria-label="Plant-watering robot demonstration">
+            <source src="assets/projects/robotics/robot-penyiram.mp4" type="video/mp4">
+            <a href="assets/projects/robotics/robot-penyiram.mp4">Open plant-watering robot video</a>
+          </video>
+          <figcaption>Plant-Watering Robot Demo</figcaption>
+        </figure>
         <div class="robotics-media-grid robotics-video-grid">
-          <figure class="robotics-media-tile">
-            <video controls playsinline preload="none" poster="assets/projects/robotics/robot-penyiram.webp" aria-label="Plant-watering robot demonstration">
-              <source src="assets/projects/robotics/robot-penyiram.mp4" type="video/mp4">
-              <a href="assets/projects/robotics/robot-penyiram.mp4">Open plant-watering robot video</a>
-            </video>
-            <figcaption>Plant-Watering Robot Demo</figcaption>
-          </figure>
           <figure class="robotics-media-tile">
             <img src="assets/projects/robotics/praktik-aici-robot.webp" alt="Students try a robot controller at AiCI." loading="lazy" decoding="async">
             <figcaption>Robot Control Practice at AiCI<br><a href="https://drive.google.com/file/d/10Qms0TS-rlHMlNg30Q8WtCOwiEt9uWfK/view" target="_blank" rel="noopener" aria-label="Watch Robot Control Practice on Google Drive">Watch on Google Drive</a></figcaption>
@@ -3155,15 +3136,19 @@
 
 
     const roboticsCaseDialog = document.getElementById("roboticsCaseDialog");
+    const roboticsDemoVideo = roboticsCaseDialog.querySelector("video");
     const roboticsPhotoDialog = document.getElementById("roboticsPhotoDialog");
     const roboticsFullPhoto = document.getElementById("roboticsFullPhoto");
     const roboticsPhotoTitle = document.getElementById("roboticsPhotoTitle");
     document.querySelector(".robotics-card-action").addEventListener("click", () => {
+      roboticsCaseDialog.scrollTop = 0;
       roboticsCaseDialog.showModal();
+      roboticsDemoVideo.muted = true;
+      roboticsDemoVideo.play().catch(() => {
+        // Keep the native play control available if autoplay is blocked.
+      });
     });
-    roboticsCaseDialog.addEventListener("close", () => {
-      roboticsCaseDialog.querySelector("video").pause();
-    });
+    roboticsCaseDialog.addEventListener("close", () => roboticsDemoVideo.pause());
     roboticsCaseDialog.querySelectorAll(".robotics-photo-trigger").forEach((button) => {
       button.addEventListener("click", () => {
         const image = button.querySelector("img");
