@@ -1817,6 +1817,84 @@
       .project-card.quantum-featured .quantum-feature-action{width:100%;justify-content:space-between}
     }
 
+
+    .robotics-featured { position: relative; scroll-margin-top: 6rem; }
+    .project-card.robotics-featured .quantum-feature-media > img { object-position: center 60%; }
+    .robotics-featured .quantum-feature-action { font-family: inherit; cursor: pointer; }
+    .robotics-card-action::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    .robotics-featured:focus-within { outline: 3px solid #70b2f4; outline-offset: 3px; }
+
+    .robotics-dialog {
+      width: min(1020px, calc(100% - 28px));
+      max-height: min(92dvh, 970px);
+      padding: 0;
+      border: 1px solid #dbe6f2;
+      border-radius: 22px;
+      background: #fbfdff;
+      color: var(--ink);
+      overscroll-behavior: contain;
+    }
+    .robotics-dialog::backdrop { background: rgba(13, 26, 43, .7); }
+    .robotics-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px clamp(15px, 4vw, 30px);
+      background: #fbfdff;
+      border-bottom: 1px solid #dbe6f2;
+    }
+    .robotics-dialog-header h2 { margin: 0; font-size: clamp(1.1rem, 2.8vw, 1.55rem); line-height: 1.2; }
+    .robotics-dialog-close {
+      padding: 0 14px;
+      min-height: 44px;
+      border: 1px solid #cbdbee;
+      border-radius: 99px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .robotics-dialog-body { padding: clamp(15px, 4vw, 30px); }
+    .robotics-dialog-body > p { margin: 0 0 24px; color: var(--muted); max-width: 70ch; }
+    .robotics-dialog-body h3 { font-size: 1.2rem; margin: 0 0 12px; }
+    .robotics-dialog-body section + section { margin-top: 28px; }
+    .robotics-media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .robotics-media-tile {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid #dce6f1;
+      border-radius: 14px;
+      background: #fff;
+    }
+    .robotics-media-tile img, .robotics-media-tile video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #142c46;
+    }
+    .robotics-media-tile video { object-fit: contain; }
+    .robotics-media-tile figcaption { padding: 12px 14px; font-size: .9rem; font-weight: 700; line-height: 1.4; }
+    .robotics-media-tile a { display: inline-flex; margin-top: 6px; color: var(--blue-2); text-decoration: underline; }
+    .robotics-photo-trigger { display: block; width: 100%; border: 0; padding: 0; cursor: zoom-in; }
+    .robotics-photo-trigger:focus-visible { outline-offset: -5px; }
+    .robotics-featured button:focus-visible, .robotics-dialog :is(button, a, video):focus-visible { outline: 3px solid #2868a7; }
+    .robotics-photo-viewer { width: min(780px, calc(100% - 28px)); }
+    .robotics-photo-viewer img { margin: 0 auto; max-height: 74dvh; object-fit: contain; }
+    @media (max-width: 700px) {
+      .robotics-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .robotics-video-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 400px) {
+      .robotics-media-tile figcaption { padding: 10px; font-size: .83rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -1959,6 +2037,30 @@
             </div>
           </article>
 
+
+          <article class="project-card quantum-featured robotics-featured" id="robotics-case-study">
+            <div class="project-media quantum-feature-media">
+              <img src="assets/projects/robotics/robotika-aici.webp" alt="Robotics tutoring session at AiCI" loading="lazy" decoding="async">
+              <span class="quantum-feature-tag">TEACHING CASE STUDY</span>
+            </div>
+            <div class="project-body quantum-feature-body">
+              <div class="quantum-feature-eyebrow">AiCI <span>•</span> MAN 8 JAKARTA</div>
+              <h3>Robotics Tutoring &amp; Mentoring</h3>
+              <p>I teach Arduino, sensors, and programming through hands-on projects and prepare students for robotics competitions. A high-school team I mentored placed second at Codero Competition 2026.</p>
+              <div class="quantum-feature-metrics" aria-label="Case study media and result">
+                <span><strong>6</strong><small>Photos</small></span>
+                <span><strong>3</strong><small>Videos</small></span>
+                <span><strong>2nd</strong><small>Codero 2026</small></span>
+              </div>
+              <div class="chips">
+                <span class="chip">Arduino</span><span class="chip">Robotics</span><span class="chip">IoT</span>
+              </div>
+              <div class="project-footer">
+                <button class="quantum-feature-action robotics-card-action" type="button" aria-haspopup="dialog" aria-controls="roboticsCaseDialog">View Case Study <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card" tabindex="0" data-project="earthquake">
             <div class="project-media">
               <img src="assets/projects/earthquake_warning_prototype_presentation.svg" alt="Earthquake detection electronics project" />
@@ -2077,6 +2179,7 @@
                 <span>Designed an Arduino project from scratch so students could learn by building and working with the hardware. The entry placed second at Codero Competition 2026.</span>
               </li>
             </ul>
+            <p><a href="#robotics-case-study" class="btn btn-primary btn-small">View Robotics Case Study</a></p>
           </section>
 
           <div class="about-card">
@@ -2129,6 +2232,86 @@
   <footer class="footer">
     <div class="container">© <span id="year"></span> Andri Gilang Apkara. Built for GitHub Pages.</div>
   </footer>
+
+
+  <dialog class="robotics-dialog" id="roboticsCaseDialog" aria-labelledby="roboticsCaseTitle">
+    <header class="robotics-dialog-header">
+      <h2 id="roboticsCaseTitle">Robotics Tutoring &amp; Mentoring</h2>
+      <form method="dialog"><button class="robotics-dialog-close" autofocus>Close</button></form>
+    </header>
+    <div class="robotics-dialog-body">
+      <p>Classroom practice from AiCI, competition mentoring at MAN 8 Jakarta, and Arduino and IoT prototypes.</p>
+      <section aria-labelledby="roboticsVideosTitle">
+        <h3 id="roboticsVideosTitle">Project &amp; Classroom Videos</h3>
+        <div class="robotics-media-grid robotics-video-grid">
+          <figure class="robotics-media-tile">
+            <video controls playsinline preload="none" poster="assets/projects/robotics/robot-penyiram.webp" aria-label="Plant-watering robot demonstration">
+              <source src="assets/projects/robotics/robot-penyiram.mp4" type="video/mp4">
+              <a href="assets/projects/robotics/robot-penyiram.mp4">Open plant-watering robot video</a>
+            </video>
+            <figcaption>Plant-Watering Robot Demo</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <img src="assets/projects/robotics/praktik-aici-robot.webp" alt="Students try a robot controller at AiCI." loading="lazy" decoding="async">
+            <figcaption>Robot Control Practice at AiCI<br><a href="https://drive.google.com/file/d/10Qms0TS-rlHMlNg30Q8WtCOwiEt9uWfK/view" target="_blank" rel="noopener" aria-label="Watch Robot Control Practice on Google Drive">Watch on Google Drive</a></figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <img src="assets/projects/robotics/praktik-aici.webp" alt="Students test a robot using a tablet at AiCI." loading="lazy" decoding="async">
+            <figcaption>Exploring Robot Movement<br><a href="https://drive.google.com/file/d/1N5cxNIwClrVThnJHUjQ5N-azvfbWhLtj/view" target="_blank" rel="noopener" aria-label="Watch Exploring Robot Movement on Google Drive">Watch on Google Drive</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section aria-labelledby="roboticsPhotosTitle">
+        <h3 id="roboticsPhotosTitle">Photo Gallery</h3>
+        <div class="robotics-media-grid">
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: Robotics session at AiCI" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/robotika-aici.webp" alt="Students and a tutor test a robot on the classroom floor." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Robotics session at AiCI</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: Hands-on robotics tutoring" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/kelas-aici.webp" alt="A tutor guides students as they assemble components at a workbench." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Hands-on robotics tutoring</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: MAN 8 Jakarta robotics team" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/tim-man-8-jakarta.webp" alt="Robotics team members holding certificates and awards." loading="lazy" decoding="async">
+            </button>
+            <figcaption>MAN 8 Jakarta robotics team</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: Smart Bathroom for Elderly prototype" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/arduino-exhibition.webp" alt="The Smart Bathroom prototype and its poster at the Arduino Exhibition." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Smart Bathroom for Elderly prototype</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: Testing robot movement at AiCI" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/praktik-aici.webp" alt="Students use a tablet to test a small humanoid robot." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Testing robot movement at AiCI</figcaption>
+          </figure>
+          <figure class="robotics-media-tile">
+            <button class="robotics-photo-trigger" type="button" aria-label="Enlarge: Robot control practice at AiCI" aria-haspopup="dialog">
+              <img src="assets/projects/robotics/praktik-aici-robot.webp" alt="Students use a tablet and a phone beside two small robots." loading="lazy" decoding="async">
+            </button>
+            <figcaption>Robot control practice at AiCI</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="robotics-dialog robotics-photo-viewer" id="roboticsPhotoDialog" aria-labelledby="roboticsPhotoTitle">
+    <header class="robotics-dialog-header">
+      <h2 id="roboticsPhotoTitle">Robotics photo</h2>
+      <form method="dialog"><button class="robotics-dialog-close" autofocus>Close photo</button></form>
+    </header>
+    <img id="roboticsFullPhoto" alt="">
+  </dialog>
 
   <div class="modal" id="projectModal" aria-hidden="true">
     <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2970,7 +3153,29 @@
       document.body.style.overflow = "";
     }
 
-    document.querySelectorAll(".project-card").forEach(card => {
+
+    const roboticsCaseDialog = document.getElementById("roboticsCaseDialog");
+    const roboticsPhotoDialog = document.getElementById("roboticsPhotoDialog");
+    const roboticsFullPhoto = document.getElementById("roboticsFullPhoto");
+    const roboticsPhotoTitle = document.getElementById("roboticsPhotoTitle");
+    document.querySelector(".robotics-card-action").addEventListener("click", () => {
+      roboticsCaseDialog.showModal();
+    });
+    roboticsCaseDialog.addEventListener("close", () => {
+      roboticsCaseDialog.querySelector("video").pause();
+    });
+    roboticsCaseDialog.querySelectorAll(".robotics-photo-trigger").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        roboticsPhotoTitle.textContent = button.parentElement.querySelector("figcaption").textContent;
+        roboticsFullPhoto.src = image.currentSrc || image.src;
+        roboticsFullPhoto.alt = image.alt;
+        roboticsPhotoDialog.showModal();
+      });
+    });
+    roboticsPhotoDialog.addEventListener("close", () => roboticsFullPhoto.removeAttribute("src"));
+
+    document.querySelectorAll(".project-card[data-project]").forEach(card => {
       card.addEventListener("click", () => openProject(card.dataset.project, card));
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
