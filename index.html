@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Andri Gilang Apkara | Portfolio</title>
   <meta name="description" content="Portfolio of Andri Gilang Apkara — Physics undergraduate focused on instrumentation, Embedded System, IoT, Medical Physics dosimetry research." />
+  <link rel="preload" as="image" href="assets/optimized/profile-480.webp" imagesrcset="assets/optimized/profile-480.webp 480w, assets/optimized/profile-900.webp 900w" imagesizes="(max-width: 960px) 92vw, 470px" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.onload=null;this.media='all'">
   <style>
     :root {
       --bg: #ffffff;
@@ -2125,7 +2126,7 @@
             </div>
             <iframe
               class="cv-inline-frame"
-              src="assets/resume/andri-gilang-apkara-resume.pdf#view=FitH&toolbar=0&navpanes=0"
+              data-src="assets/resume/andri-gilang-apkara-resume.pdf#view=FitH&toolbar=0&navpanes=0"
               title="CV Preview"
             ></iframe>
           </div>
@@ -2225,7 +2226,7 @@
       <section aria-labelledby="roboticsVideosTitle">
         <h3 id="roboticsVideosTitle">Project &amp; Classroom Videos</h3>
         <figure class="robotics-media-tile robotics-feature-video">
-          <video controls muted playsinline preload="none" poster="assets/optimized/robot-penyiram-640.webp" aria-label="Plant-watering robot demonstration">
+          <video controls muted playsinline preload="none" data-poster="assets/optimized/robot-penyiram-640.webp" aria-label="Plant-watering robot demonstration">
             <source src="assets/projects/robotics/robot-penyiram.mp4" type="video/mp4">
             <a href="assets/projects/robotics/robot-penyiram.mp4">Open plant-watering robot video</a>
           </video>
@@ -2368,7 +2369,7 @@
         <strong id="cvModalTitle">CV Preview</strong>
         <button class="modal-close" id="cvModalClose" aria-label="Close">✕</button>
       </div>
-      <iframe class="cv-frame" src="assets/resume/andri-gilang-apkara-resume.pdf#view=FitH"></iframe>
+      <iframe class="cv-frame" data-src="assets/resume/andri-gilang-apkara-resume.pdf#view=FitH"></iframe>
     </div>
   </div>
 
@@ -2803,11 +2804,28 @@
       "assets/projects/earthquake_warning_prototype_presentation3.svg": "assets/optimized/earthquake_warning_prototype_presentation3-480.webp"
     };
 
+    // Request only the next few rows in the scrollable project dialog.
+    const nearGallery = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const img = entry.target;
+        if (!img.isConnected) continue;
+        nearGallery.unobserve(img);
+        img.src = img.dataset.preview;
+      }
+    }, { root: modalBox, rootMargin: "320px 0px" }) : null;
+
+    function queuePreview(img, src) {
+      if (!nearGallery) { img.src = src; return; }
+      img.dataset.preview = src;
+      nearGallery.observe(img);
+    }
+
     function setPreview(img, original) {
       img.loading = "lazy";
       img.decoding = "async";
       img.onerror = () => { img.onerror = null; img.src = original; };
-      img.src = galleryPreviews[original] || original;
+      queuePreview(img, galleryPreviews[original] || original);
     }
 
     function fillAchievementGallery(items) {
@@ -2873,11 +2891,24 @@
     let quantumPreviousFocus = null;
     let quantumProjectTrigger = null;
 
+    // Keep the cached thumbnail visible until the original is decoded.
+    function showDetail(img, preview, original) {
+      img.dataset.detail = original;
+      if (!preview || preview === original) { img.src = original; return; }
+      img.src = preview;
+      const full = new Image();
+      full.fetchPriority = "high";
+      full.src = original;
+      full.decode().then(() => {
+        if (img.dataset.detail === original) img.src = original;
+      }).catch(() => { /* Keep the preview on an interrupted connection. */ });
+    }
+
     function showQuantumPhoto(index) {
       if (!quantumPhotoItems.length) return;
       quantumLightboxIndex = (index + quantumPhotoItems.length) % quantumPhotoItems.length;
       const item = quantumPhotoItems[quantumLightboxIndex];
-      quantumLightboxImage.src = quantumPhotoURL(item.src);
+      showDetail(quantumLightboxImage, galleryPreviews[item.src], quantumPhotoURL(item.src));
       quantumLightboxImage.alt = item.caption;
       quantumLightboxCount.textContent = (quantumLightboxIndex + 1) + " / " + quantumPhotoItems.length;
       quantumLightboxCaption.textContent = item.caption;
@@ -2895,6 +2926,7 @@
     function closeQuantumLightbox() {
       quantumLightbox.classList.remove("is-open");
       quantumLightbox.setAttribute("aria-hidden", "true");
+      delete quantumLightboxImage.dataset.detail;
       quantumLightboxImage.removeAttribute("src");
       modalBox.inert = false;
       if (quantumPreviousFocus && quantumPreviousFocus.isConnected) quantumPreviousFocus.focus();
@@ -3003,7 +3035,7 @@
           const image=document.createElement("img");image.alt=photo.caption;
           image.loading="lazy";
           image.decoding="async";
-          image.src=galleryPreviews[photo.src] || quantumPhotoURL(photo.src);
+          queuePreview(image, galleryPreviews[photo.src] || quantumPhotoURL(photo.src));
           image.addEventListener("load",()=>{loadedCount++; outstanding--;empty.classList.remove("is-visible");});
           image.addEventListener("error",()=>{
             if (!image.dataset.retried) {
@@ -3059,7 +3091,13 @@
         modalMainImg.onerror = null;
         modalMainImg.src = "assets/projects/microgrid-scada.svg";
       };
-      modalMainImg.src = currentProjectImages[currentImageIndex];
+      const current = currentProjectImages[currentImageIndex];
+      const cover = document.querySelector('.project-media img[data-original="' + current + '"]');
+      const detail = {
+        "assets/projects/alanine.svg": "assets/optimized/alanine-960.webp",
+        "assets/projects/earthquake_warning_prototype_presentation.svg": "assets/optimized/earthquake_warning_prototype_presentation-680.webp"
+      };
+      showDetail(modalMainImg, cover?.currentSrc || galleryPreviews[current], detail[current] || current);
       carouselIndicator.textContent = `${currentImageIndex + 1} / ${currentProjectImages.length}`;
       microgridCaption.textContent = currentImageCaptions[currentImageIndex] || "";
       microgridThumbs.querySelectorAll("button").forEach((button, index) => {
@@ -3095,7 +3133,7 @@
       currentProjectImages = p.images ? [...p.images] : [p.image];
       currentImageCaptions = p.imageCaptions || [];
       currentImageIndex = 0;
-      if (!p.quantumMode && !p.achievementsMode) updateCarouselImage();
+      if (!p.quantumMode && !p.achievementsMode && !p.projectGallery) updateCarouselImage();
       modalMainImg.alt = p.title;
 
       if (p.verticalMode) modalBox.classList.add("vertical-mode");
@@ -3164,6 +3202,8 @@
     }
 
     function closeProject() {
+      nearGallery?.disconnect();
+      delete modalMainImg.dataset.detail;
       if (quantumLightbox.classList.contains("is-open")) closeQuantumLightbox();
       modal.classList.remove("show");
       modal.setAttribute("aria-hidden", "true");
@@ -3183,7 +3223,23 @@
       quantumProjectTrigger = null;
     }
 
+    function loadCV(frame) {
+      if (!frame.hasAttribute("src")) frame.src = frame.dataset.src;
+    }
+
+    const inlineCV = document.querySelector(".cv-inline-frame");
+    if ("IntersectionObserver" in window) {
+      const cvObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          cvObserver.disconnect();
+          loadCV(inlineCV);
+        }
+      });
+      cvObserver.observe(inlineCV);
+    } else loadCV(inlineCV);
+
     function openCvModal() {
+      loadCV(cvModal.querySelector(".cv-frame"));
       cvModal.classList.add("show");
       cvModal.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -3202,6 +3258,7 @@
     const roboticsFullPhoto = document.getElementById("roboticsFullPhoto");
     const roboticsPhotoTitle = document.getElementById("roboticsPhotoTitle");
     document.querySelector(".robotics-card-action").addEventListener("click", () => {
+      if (!roboticsDemoVideo.poster) roboticsDemoVideo.poster = roboticsDemoVideo.dataset.poster;
       roboticsCaseDialog.scrollTop = 0;
       roboticsCaseDialog.showModal();
       roboticsDemoVideo.muted = true;
@@ -3214,12 +3271,12 @@
       button.addEventListener("click", () => {
         const image = button.querySelector("img");
         roboticsPhotoTitle.textContent = button.parentElement.querySelector("figcaption").textContent;
-        roboticsFullPhoto.src = image.dataset.original || image.src;
+        showDetail(roboticsFullPhoto, image.currentSrc || image.src, image.dataset.original || image.src);
         roboticsFullPhoto.alt = image.alt;
         roboticsPhotoDialog.showModal();
       });
     });
-    roboticsPhotoDialog.addEventListener("close", () => roboticsFullPhoto.removeAttribute("src"));
+    roboticsPhotoDialog.addEventListener("close", () => { delete roboticsFullPhoto.dataset.detail; roboticsFullPhoto.removeAttribute("src"); });
 
     document.querySelectorAll(".project-card[data-project]").forEach(card => {
       card.addEventListener("click", () => openProject(card.dataset.project, card));
